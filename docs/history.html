@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2e">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="pwa-icon-180.png">
+  <link rel="stylesheet" href="pwa.css?v=1">
+  <script defer src="pwa.js?v=1"></script>
+  <title>歷年球隊名單｜球員圖鑑</title>
+  <script>
+    const finder = new URL("search.html", location.href);
+    finder.search = location.search;
+    finder.searchParams.set("mode", "team");
+    finder.hash = location.hash;
+    location.replace(finder);
+  </script>
+</head>
+<body>
+  <p><a href="search.html?mode=team">開啟球員搜尋與歷年名單</a></p>
+</body>
+</html>

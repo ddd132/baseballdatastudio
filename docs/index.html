@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2e">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="pwa-icon-180.png">
+  <link rel="stylesheet" href="pwa.css?v=1">
+  <script defer src="pwa.js?v=1"></script>
+  <meta name="description" content="查詢 MLB 30 支球隊的官方 40 人名單、球員資料與升降、交易等球隊異動。">
+  <title>球員圖鑑｜MLB 40 人名單</title>
+  <link rel="icon" href="assets/baseball.png" type="image/png">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://img.mlbstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="team-details.css?v=1">
+  <link rel="stylesheet" href="comparison.css?v=1">
+  <script type="module" src="app.js?v=9"></script>
+</head>
+<body id="top" class="home-page">
+  <a class="skip-link" href="#roster">跳到球員名單</a>
+  <header class="site-header home-header" id="home-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="球員圖鑑首頁">
+        <img class="brand-mark" src="assets/baseball.png" alt="" width="36" height="36">
+        <span>球員圖鑑</span>
+      </a>
+      <div class="header-actions">
+        <details class="feature-dropdown" id="feature-dropdown">
+          <summary class="header-menu-toggle" aria-controls="site-menu">功能選單<span class="icon icon-chevron" aria-hidden="true"></span></summary>
+          <nav class="feature-menu" id="site-menu" aria-label="網站功能">
+            <ul class="feature-list">
+              <li>
+                <a class="feature-link" href="#roster" data-team-view="roster" aria-current="true" aria-labelledby="feature-roster-title">
+                  <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 3 3 6l1.5 5H7v10h10V11h2.5L21 6l-5-3c-1 1.4-2.3 2-4 2S9 4.4 8 3Z"/><path d="M12 5v16M7 11V8m10 3V8"/></svg></span>
+                  <strong class="feature-label" id="feature-roster-title">現役 40 人名單</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a class="feature-link" href="search.html" aria-labelledby="feature-search-title">
+                  <span class="feature-mark" aria-hidden="true"><span class="icon icon-search"></span></span>
+                  <strong class="feature-label" id="feature-search-title">球員搜尋與歷年名單</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a class="feature-link" href="standings.html" aria-labelledby="feature-standings-title">
+                  <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 21V4m0 1c4-4 9 3 14 0l-2 4 2 3c-5 3-10-4-14 0"/></svg></span>
+                  <strong class="feature-label" id="feature-standings-title">歷年戰績</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a class="feature-link" href="league-trends.html" aria-labelledby="feature-trends-title">
+                  <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 3v17h18M5 15l5-6 4 3 6-8"/></svg></span>
+                  <strong class="feature-label" id="feature-trends-title">聯盟平均與趨勢</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a class="feature-link" href="minors.html" data-minors-link aria-labelledby="feature-minors-title">
+                  <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+                  <strong class="feature-label" id="feature-minors-title">小聯盟</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a class="feature-link" href="leaders.html" aria-labelledby="feature-leaders-title">
+                  <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span>
+                  <strong class="feature-label" id="feature-leaders-title">單項排行榜</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a class="feature-link" href="?view=league-transactions#roster" data-team-view="league-transactions" aria-labelledby="feature-league-title">
+                  <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 8h17l-4-4m4 4-4 4M21 16H4l4 4m-4-4 4-4"/></svg></span>
+                  <strong class="feature-label" id="feature-league-title">全聯盟異動</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li>
+                <a class="feature-link" href="?view=transactions#roster" data-team-view="transactions" aria-labelledby="feature-team-title">
+                  <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8 12h8m-8 4h5"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></span>
+                  <strong class="feature-label" id="feature-team-title">球隊異動</strong>
+                  <span class="icon icon-chevron feature-chevron" aria-hidden="true"></span>
+                </a>
+              </li>
+            </ul>
+            <div class="feature-menu-footer">
+              <a class="feature-source" href="#sources">資料來源<span class="icon icon-chevron" aria-hidden="true"></span></a>
+            </div>
+          </nav>
+        </details>
+        <details class="downloads" id="downloads">
+          <summary><span class="icon icon-download" aria-hidden="true"></span>下載資料</summary>
+          <div class="download-menu">
+            <a href="data/mlb-40-man.csv" data-export="csv" download="mlb-40-man.csv">CSV <span>試算表</span></a>
+            <a href="data/rosters.json" data-export="json" download="rosters.json">JSON <span>結構化資料</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>MLB <span class="eyebrow-divider"></span> <b id="season">2026</b> 球季</p>
+          <h1 id="page-title">大聯盟球員圖鑑</h1>
+          <form class="search-form" id="player-search" role="search">
+            <label for="search-input" class="visually-hidden">搜尋現役 40 人名單的球員</label>
+            <span class="icon icon-search" aria-hidden="true"></span>
+            <input id="search-input" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="搜尋現役球員姓名（Ohtani、大谷翔平）" disabled>
+            <button type="button" id="clear-search" class="search-clear" aria-label="清除搜尋" hidden><span class="icon icon-close" aria-hidden="true"></span></button>
+            <button class="search-submit" type="submit" disabled>搜尋</button>
+          </form>
+          <div class="pwa-hero-actions">
+            <a class="home-finder-link" href="search.html?mode=team">按球隊與球季找球員 <span aria-hidden="true">→</span></a>
+            <button type="button" class="pwa-install-trigger" data-pwa-install aria-haspopup="dialog" hidden>安裝 App</button>
+          </div>
+        </div>
+        <div class="hero-facts" aria-label="名單涵蓋範圍">
+          <div class="fact-numbers">
+            <div class="fact"><strong id="team-total">–</strong><span>支球隊</span></div>
+            <div class="fact"><strong id="player-total">–</strong><span>位球員</span></div>
+          </div>
+          <div class="fact-date" id="live-status"><span class="fact-dot"></span><time id="hero-date"></time><span id="live-status-text">MLB 官方資料</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell directory" id="roster">
+      <aside class="teams-panel" aria-labelledby="teams-title">
+        <h2 id="teams-title">瀏覽球隊</h2>
+        <div class="desktop-teams">
+          <div class="league-switch" id="league-switch" role="group" aria-label="聯盟">
+            <button type="button" data-league="NL" aria-pressed="true" disabled>國家聯盟</button>
+            <button type="button" data-league="AL" aria-pressed="false" disabled>美國聯盟</button>
+          </div>
+          <div class="division-list" id="division-list"></div>
+        </div>
+        <label for="team-select" class="mobile-teams visually-hidden">選擇球隊</label>
+        <select id="team-select" class="mobile-teams team-select" disabled></select>
+      </aside>
+
+      <section class="roster-main" id="roster-main" aria-labelledby="roster-title" aria-busy="true">
+        <div id="view-heading" class="view-heading">
+          <h2 id="roster-title" tabindex="-1">球員名單</h2>
+        </div>
+        <div class="team-view-switch" id="team-view-switch" role="group" aria-label="查看球隊資料" hidden>
+          <button type="button" data-team-view="roster" aria-pressed="true">40 人名單</button>
+          <button type="button" data-team-view="depth" aria-pressed="false">守位深度</button>
+          <button type="button" data-team-view="contracts" aria-pressed="false">合約狀態</button>
+          <button type="button" data-team-view="transactions" aria-pressed="false">球隊異動</button>
+          <button type="button" data-team-view="league-transactions" aria-pressed="false">全聯盟異動</button>
+        </div>
+        <div class="roster-toolbar" id="roster-toolbar" hidden>
+          <div id="position-filters" class="position-filters" role="group" aria-label="依守備位置篩選">
+            <button type="button" data-position="all" aria-pressed="true">全部 <span></span></button>
+            <button type="button" data-position="pitcher" aria-pressed="false">投手 <span></span></button>
+            <button type="button" data-position="catcher" aria-pressed="false">捕手 <span></span></button>
+            <button type="button" data-position="infield" aria-pressed="false">內野 <span></span></button>
+            <button type="button" data-position="outfield" aria-pressed="false">外野 <span></span></button>
+            <button type="button" data-position="other" aria-pressed="false">DH／二刀流 <span></span></button>
+          </div>
+          <div class="sort-control">
+            <label for="sort-select" class="visually-hidden">排序</label>
+            <select id="sort-select">
+              <option value="jersey">依背號排序</option>
+              <option value="name">依英文姓名</option>
+              <option value="age">依年齡排序</option>
+            </select>
+          </div>
+        </div>
+        <p id="results-status" class="visually-hidden" role="status" aria-live="polite"></p>
+        <div id="player-results" class="player-results">
+          <p class="loading-message">正在載入 MLB 名單…</p>
+        </div>
+        <section id="depth-panel" class="team-detail-panel" aria-labelledby="depth-title" hidden>
+          <div class="team-detail-heading">
+            <h3 id="depth-title">球隊守位深度</h3>
+            <a class="source-link" href="minors.html?view=team-prospects#minors" data-depth-prospect-link>球團 Top 30</a>
+          </div>
+          <div class="team-detail-controls">
+            <label for="depth-position">守備位置<select id="depth-position"></select></label>
+            <label class="team-detail-check"><input type="checkbox" checked>包含本季曾守此位置</label>
+          </div>
+          <p class="depth-summary team-detail-meta" role="status">正在讀取球團附屬隊與新秀榜…</p>
+          <div class="depth-grid"></div>
+          <p class="team-detail-meta">下放的 40 人名單球員也會出現在所屬的小聯盟層級。</p>
+        </section>
+        <section id="contracts-panel" class="team-detail-panel" aria-labelledby="contracts-title" hidden>
+          <div class="team-detail-heading">
+            <h3 id="contracts-title">大聯盟合約狀態</h3>
+            <a class="source-link" data-payroll-source href="https://www.fangraphs.com/roster-resource/breakdowns/payroll" target="_blank" rel="noopener noreferrer">合約來源</a>
+          </div>
+          <div class="team-detail-controls">
+            <label for="contract-season">球季<select id="contract-season" data-contract-year></select></label>
+            <label for="contract-status">合約狀態<select id="contract-status" data-contract-filter></select></label>
+          </div>
+          <p class="team-detail-meta" data-contract-summary role="status"></p>
+          <div data-contract-results></div>
+          <p class="team-detail-meta">合約年份、年資與仲裁分類參考 FanGraphs RosterResource，已公布的自由球員異動依 MLB。合約資料依標示日期更新。</p>
+        </section>
+        <section id="transactions-panel" aria-label="球隊異動" hidden>
+          <div class="roster-toolbar transaction-toolbar">
+            <div class="position-filters" id="transaction-filters" role="group" aria-label="異動類型">
+              <button type="button" data-transaction-filter="all" aria-pressed="true">全部</button>
+              <button type="button" data-transaction-filter="roster" aria-pressed="false">升降</button>
+              <button type="button" data-transaction-filter="trade" aria-pressed="false">交易</button>
+              <button type="button" data-transaction-filter="injury" aria-pressed="false">傷兵</button>
+              <button type="button" data-transaction-filter="waivers" aria-pressed="false">DFA／讓渡</button>
+              <button type="button" data-transaction-filter="contracts" aria-pressed="false">簽約／離隊</button>
+              <button type="button" data-transaction-filter="other" aria-pressed="false">其他</button>
+            </div>
+            <div class="sort-control">
+              <label for="transaction-period" class="visually-hidden">異動日期範圍</label>
+              <select id="transaction-period">
+                <option value="30">近 30 天</option>
+                <option value="90">近 90 天</option>
+                <option value="365">近一年</option>
+              </select>
+            </div>
+          </div>
+          <div class="transaction-status-line">
+            <p id="transaction-status" class="transaction-status" role="status"></p>
+            <button type="button" id="transaction-retry" class="source-link" hidden>重新查詢</button>
+          </div>
+          <div id="transaction-results"></div>
+          <button type="button" id="transaction-more" class="show-more" hidden></button>
+        </section>
+        <noscript><p>啟用 JavaScript 即可瀏覽球隊，也可以直接下載 <a href="data/mlb-40-man.csv" download>完整 CSV 名單</a>。</p></noscript>
+      </section>
+    </div>
+  </main>
+
+  <footer id="sources" class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <h2>資料來源</h2>
+        <p>名單由 <a href="https://www.mlb.com/team" target="_blank" rel="noopener noreferrer">MLB 官方資料</a>彙整。依 <a href="https://www.mlb.com/glossary/transactions/40-man-roster" target="_blank" rel="noopener noreferrer">40 人名單規則</a>計算，60 天傷兵不計入。</p>
+        <p>開啟頁面後，網站在前景每 2 分鐘查詢 MLB 官方名單。頁首時間採台灣時間。</p>
+        <p>異動日期依 MLB 官方紀錄。瀏覽球隊或全聯盟異動時，網站在前景每 2 分鐘查詢最新異動。</p>
+        <p class="photo-credit">球場照片 <a href="https://commons.wikimedia.org/wiki/File:Dodger_Stadium_Field.jpg" target="_blank" rel="noopener noreferrer">Jesuiseduardo／Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>，經縮放及裁切。</p>
+      </div>
+      <a class="top-link" href="#top">回到頂端 <span class="icon icon-up" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+</body>
+</html>
